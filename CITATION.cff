@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Self-similar scaling limits of Markov chains on the positive integers: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/self-similar-markov-chains
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Markov chains
+  - self-similar Markov processes
+  - Lévy processes
+  - invariance principles
+abstract: >-
+  Lean 4 formalization of "Self-similar scaling limits of Markov chains on the
+  positive integers" by J. Bertoin and I. Kortchemski (arXiv:1412.1068v2). All 20
+  numbered theorems, propositions, lemmas and corollaries of the paper, and its
+  Remark 4.10, are proved, some in corrected form, without assuming any result of
+  the cited literature. The proofs use only the axioms propext, Classical.choice
+  and Quot.sound. Produced with AI assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: Self-similar scaling limits of Markov chains on the positive integers
+    authors:
+      - family-names: Bertoin
+        given-names: Jean
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: The Annals of Applied Probability
+    volume: 26
+    issue: 4
+    year: 2016
+    start: 2556
+    end: 2595
+    doi: 10.1214/15-AAP1157
+    url: https://doi.org/10.1214/15-AAP1157

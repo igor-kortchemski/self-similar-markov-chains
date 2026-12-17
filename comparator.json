@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SelfSimilarMarkovChains.theorem1",
+    "SelfSimilarMarkovChains.theorem2",
+    "SelfSimilarMarkovChains.theorem3_i",
+    "SelfSimilarMarkovChains.theorem3_ii",
+    "SelfSimilarMarkovChains.theorem4",
+    "SelfSimilarMarkovChains.theorem5",
+    "SelfSimilarMarkovChains.corollary5_6",
+    "SelfSimilarMarkovChains.besselCharacterization",
+    "SelfSimilarMarkovChains.discreteMeasurableSpacePNat",
+    "SelfSimilarMarkovChains.pathFiltration_mono",
+    "SelfSimilarMarkovChains.pathFiltration_le",
+    "SelfSimilarMarkovChains.measurable_coordinate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

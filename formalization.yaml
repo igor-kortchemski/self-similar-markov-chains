@@ -1,0 +1,246 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: Self-similar scaling limits of Markov chains on the positive integers
+  description: >-
+    Lean 4 formalization of the paper of the same title by J. Bertoin and
+    I. Kortchemski. Consider a Markov chain on the positive integers started from a
+    large n, whose jumps from n, seen on the logarithmic scale, are macroscopic with
+    probability of order 1/a_n, where (a_n) varies regularly. The compared results
+    give conditions under which the rescaled chain converges in law, for the
+    Skorokhod J1 topology, to a self-similar Markov process: for the whole chain
+    (Theorem 1), for the chain stopped when it reaches a finite set of low states
+    (Theorem 2), and for the chain that is not stopped (Theorem 4). They also give
+    the limit in law and in mean of this absorption time (Theorem 3), the limits of
+    chains with asymptotically zero drift, which are multiples of Bessel processes
+    (Theorem 5), and those of the number of particles in a fragmentation-coagulation
+    process (Corollary 5.6). The repository proves all 20 numbered results of the
+    paper, some in corrected form, and its Remark 4.10.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60F17, 60J10, 60G18, 60J35]
+sources:
+  - title: Self-similar scaling limits of Markov chains on the positive integers
+    authors: [Jean Bertoin, Igor Kortchemski]
+    id: arXiv:1412.1068v2
+    type: paper
+    location: https://arxiv.org/abs/1412.1068v2
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published in Ann. Appl. Probab. 26 (2016), no. 4, 2556–2595,
+      doi:10.1214/15-AAP1157, with the same numbering. The paper is not
+      redistributed in this repository and is not covered by the code license.
+      Corrections are listed in FORMALIZATION_REPORT.md.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f.
+      The proofs use its results on Skorokhod convergence, Lévy processes, Lamperti
+      time changes and Foster estimates. The Challenge imports only Mathlib.
+status:
+  scope: >-
+    The compared targets, listed in comparator.json and stated in Challenge.lean
+    with Mathlib imports only, are Theorems 1 to 5 (Theorem 3 in two parts),
+    Corollary 5.6 and a characterization of the Bessel process used in Theorem 5.
+    The twelve sorry of the Challenge are deliberate holes, excluded from the counts
+    below. The repository proves all 20 numbered results of the paper, as
+    corrected, and Remark 4.10; its other remarks are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: SelfSimilarMarkovChains.theorem1
+      file: SelfSimilarMarkovChains/Results/Theorem1.lean
+      comparator_config: comparator.json
+    - declaration: SelfSimilarMarkovChains.theorem2
+      file: SelfSimilarMarkovChains/Results/Theorem2.lean
+      comparator_config: comparator.json
+    - declaration: SelfSimilarMarkovChains.theorem3_i
+      file: SelfSimilarMarkovChains/Results/Theorem3_i.lean
+      comparator_config: comparator.json
+    - declaration: SelfSimilarMarkovChains.theorem3_ii
+      file: SelfSimilarMarkovChains/Results/Theorem3_ii.lean
+      comparator_config: comparator.json
+    - declaration: SelfSimilarMarkovChains.theorem4
+      file: SelfSimilarMarkovChains/Results/Theorem4.lean
+      comparator_config: comparator.json
+    - declaration: SelfSimilarMarkovChains.theorem5
+      file: SelfSimilarMarkovChains/Results/Theorem5.lean
+      comparator_config: comparator.json
+    - declaration: SelfSimilarMarkovChains.corollary5_6
+      file: SelfSimilarMarkovChains/Results/Corollary5_6.lean
+      comparator_config: comparator.json
+    - declaration: SelfSimilarMarkovChains.besselCharacterization
+      file: SelfSimilarMarkovChains/Results/BesselCharacterization.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude, GPT, Kimi, Gemini]
+      framework: Claude Code coordinator with workers from the Claude, GPT and Kimi families
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements
+        were drafted, read back and audited by agents, then approved by the author
+        on 17 December 2026, before proof work, and did not change afterwards. After
+        the proofs, an agent that had taken no part in them audited each main
+        result again; Gemini was used for audits only.
+      prompting_notes: >-
+        Formalize every numbered result of the paper without assuming results of
+        the cited literature; when a printed statement or argument is wrong, correct
+        it and record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the direction
+    of Igor Kortchemski, a coauthor of the paper. Agent audits are not human peer
+    review, and no human line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    Theorems 1 to 4 are stated as in the paper, with the finiteness of both times added in
+    Theorem 3(i). Theorem 5(iii) also requires 2q ≤ p, where p is the
+    order of the moment assumed finite. Corollary 5.6 also assumes that Λ({1}) = 0
+    and that μ is not 0. The Bessel process is defined as the Lamperti transform of a
+    Brownian motion with drift, and a companion theorem characterizes its law by the
+    stopped martingale problem. Seven auxiliary statements are corrected. Some
+    proofs take another route than the paper. See FORMALIZATION_REPORT.md.
+review:
+  status: "agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed"
+  reviewers:
+    - AI audit agents (Claude, GPT, Kimi and Gemini families)
+  notes: >-
+    On 17 December 2026, in a fresh clone with the pinned dependencies already
+    compiled, the build with warnings as errors, the axiom check of the 23 theorems,
+    lake comparator (in its sandbox) and the unsandboxed comparison with its
+    leanchecker and NanoDa replays passed. These are local checks by the maintainer:
+    no CI run and no Palomar verification is recorded here.
+alignment:
+  namespace: SelfSimilarMarkovChains
+  statements:
+    - source: Theorem 1
+      lean: SelfSimilarMarkovChains.theorem1
+      module: SelfSimilarMarkovChains.Results.Theorem1
+      status: proved
+    - source: Theorem 2
+      lean: SelfSimilarMarkovChains.theorem2
+      module: SelfSimilarMarkovChains.Results.Theorem2
+      status: proved
+    - source: Theorem 3(i)
+      lean: SelfSimilarMarkovChains.theorem3_i
+      module: SelfSimilarMarkovChains.Results.Theorem3_i
+      status: proved
+      note: >-
+        Also asserts that both times are almost surely finite.
+    - source: Theorem 3(ii)
+      lean: SelfSimilarMarkovChains.theorem3_ii
+      module: SelfSimilarMarkovChains.Results.Theorem3_ii
+      status: proved
+    - source: Theorem 4
+      lean: SelfSimilarMarkovChains.theorem4
+      module: SelfSimilarMarkovChains.Results.Theorem4
+      status: proved
+    - source: Theorem 5
+      lean: SelfSimilarMarkovChains.theorem5
+      module: SelfSimilarMarkovChains.Results.Theorem5
+      status: proved
+      note: >-
+        Part (iii) is corrected: the orders q also satisfy 2q ≤ p. For every accessible set of low states.
+    - source: Proposition 3.1
+      lean: SelfSimilarMarkovChains.proposition3_1
+      module: SelfSimilarMarkovChains.Results.Proposition3_1
+      status: proved
+      note: >-
+        Also asserts that the continuous-time process does not explode.
+    - source: Lemma 3.2
+      lean: SelfSimilarMarkovChains.lemma3_2
+      module: SelfSimilarMarkovChains.Results.Lemma3_2
+      status: proved
+      note: >-
+        Equality of finite-dimensional laws.
+    - source: Lemma 4.1
+      lean: SelfSimilarMarkovChains.lemma4_1
+      module: SelfSimilarMarkovChains.Results.Lemma4_1
+      status: proved
+      note: >-
+        Corrected: the integrals in (ii) and (iii) are over the real line.
+    - source: Lemma 4.2
+      lean: SelfSimilarMarkovChains.lemma4_2
+      module: SelfSimilarMarkovChains.Results.Lemma4_2
+      status: proved
+      note: >-
+        Corrected: the bound in (i) is for exponents smaller than β₀.
+    - source: Corollary 4.4
+      lean: SelfSimilarMarkovChains.corollary4_4
+      module: SelfSimilarMarkovChains.Results.Corollary4_4
+      status: proved
+      note: >-
+        Corrected as Lemma 4.2(i).
+    - source: Lemma 4.5
+      lean: SelfSimilarMarkovChains.lemma4_5
+      module: SelfSimilarMarkovChains.Results.Lemma4_5
+      status: proved
+    - source: Lemma 4.6
+      lean: SelfSimilarMarkovChains.lemma4_6
+      module: SelfSimilarMarkovChains.Results.Lemma4_6
+      status: proved
+      note: >-
+        For every exponent as in Lemma 4.1(i).
+    - source: Lemma 4.7
+      lean: SelfSimilarMarkovChains.lemma4_7
+      module: SelfSimilarMarkovChains.Results.Lemma4_7
+      status: proved
+      note: >-
+        Corrected: the bound ε is for nonnegative functions, and it is 2ε in general. Uniform bound.
+    - source: Lemma 4.8
+      lean: SelfSimilarMarkovChains.lemma4_8
+      module: SelfSimilarMarkovChains.Results.Lemma4_8
+      status: proved
+      note: >-
+        Corrected: the set of low states is accessible. Also asserts that the integrals are finite.
+    - source: Lemma 4.9
+      lean: SelfSimilarMarkovChains.lemma4_9
+      module: SelfSimilarMarkovChains.Results.Lemma4_9
+      status: proved
+    - source: Remark 4.10
+      lean: SelfSimilarMarkovChains.remark4_10
+      module: SelfSimilarMarkovChains.Results.Remark4_10
+      status: proved
+      note: >-
+        For every accessible set of low states.
+    - source: Proposition 5.1
+      lean: SelfSimilarMarkovChains.proposition5_1
+      module: SelfSimilarMarkovChains.Results.Proposition5_1
+      status: proved
+      note: >-
+        Corrected: sign of μ({1}) in the formula for b, and range of β₀. The measure μ has no mass at 1/e.
+    - source: Proposition 5.2
+      lean: SelfSimilarMarkovChains.proposition5_2
+      module: SelfSimilarMarkovChains.Results.Proposition5_2
+      status: proved
+      note: >-
+        Corrected: the exponents are at most p.
+    - source: Lemma 5.3
+      lean: SelfSimilarMarkovChains.lemma5_3
+      module: SelfSimilarMarkovChains.Results.Lemma5_3
+      status: proved
+    - source: Lemma 5.4
+      lean: SelfSimilarMarkovChains.lemma5_4
+      module: SelfSimilarMarkovChains.Results.Lemma5_4
+      status: proved
+    - source: Corollary 5.6
+      lean: SelfSimilarMarkovChains.corollary5_6
+      module: SelfSimilarMarkovChains.Results.Corollary5_6
+      status: proved
+      note: >-
+        Corrected: assumes that Λ({1}) = 0 and that μ is not 0.
+    - source: Definition of the Bessel process in Section 5.1 (companion, not a result of the paper)
+      lean: SelfSimilarMarkovChains.besselCharacterization
+      module: SelfSimilarMarkovChains.Results.BesselCharacterization
+      status: proved
+      note: >-
+        Existence, and uniqueness in the stopped martingale problem, for every real index.
