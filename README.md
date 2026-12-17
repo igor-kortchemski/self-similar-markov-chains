@@ -93,10 +93,14 @@ replays the Solution in NanoDa. Neither is an official Palomar report. The
 [CI workflow](.github/workflows/lean_action_ci.yml) runs the build above, elaborates the Challenge and
 checks the axioms of the 23 theorems.
 
-On 17 December 2026, in a fresh clone with the pinned dependencies already compiled, the build with
-warnings as errors, the axiom check of the 23 theorems, `lake comparator` (in its sandbox) and the
-unsandboxed comparison with its leanchecker and NanoDa replays passed. These are local checks by the
-maintainer: no CI run and no Palomar verification is recorded here.
+On 17 December 2026, on commit `c9b713c`, the CI and the submitter's Palomar full mechanical
+preflight (profile `palomar-standard-v1`, request `fwohyt0zu9u4`) passed. The preflight compares the
+declarations of comparator.json with the Challenge, checks their axioms and replays their proofs in
+Lean's kernel, NanoDa and con-ron. Later commits change documentation only. Before publication, on
+the same Lean files in a fresh clone with the pinned dependencies already compiled, the build with
+warnings as errors, the axiom check of the 23 theorems, `lake comparator` and the local comparison
+with its leanchecker and NanoDa replays had passed. The preflight is distinct from Palomar's own
+verification of a submitted commit.
 
 ## How it was made
 
